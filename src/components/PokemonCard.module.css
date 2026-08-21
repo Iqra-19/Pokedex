@@ -1,0 +1,98 @@
+.card {
+  position: relative;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  cursor: pointer;
+  transition: transform var(--transition), box-shadow var(--transition);
+  animation: fadeIn 0.3s ease both;
+  overflow: hidden;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-hover);
+}
+
+.card:focus-visible {
+  outline: 2px solid #6890F0;
+  outline-offset: 2px;
+}
+
+.favoriteBtn {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--surface);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-muted);
+  box-shadow: 0 1px 4px rgba(0,0,0,0.15);
+  transition: color var(--transition), transform var(--transition);
+  z-index: 1;
+}
+
+.favoriteBtn:hover {
+  transform: scale(1.15);
+}
+
+.favoriteBtn.active {
+  color: #e53935;
+}
+
+.id {
+  display: block;
+  padding: 12px 12px 0;
+  font-size: 12px;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.imageWrapper {
+  padding: 8px 20px;
+  display: flex;
+  justify-content: center;
+}
+
+.image {
+  width: 100%;
+  max-width: 120px;
+  aspect-ratio: 1;
+  object-fit: contain;
+  transition: transform var(--transition);
+}
+
+.card:hover .image {
+  transform: scale(1.08);
+}
+
+.info {
+  padding: 8px 12px 14px;
+}
+
+.name {
+  font-size: 15px;
+  font-weight: 700;
+  text-transform: capitalize;
+  margin-bottom: 8px;
+  color: var(--text);
+}
+
+.types {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.typeBadge {
+  font-size: 11px;
+  font-weight: 600;
+  color: #fff;
+  padding: 3px 10px;
+  border-radius: 20px;
+  text-transform: capitalize;
+  letter-spacing: 0.3px;
+}

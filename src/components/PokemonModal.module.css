@@ -1,0 +1,243 @@
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+  padding: 16px;
+  backdrop-filter: blur(4px);
+  animation: fadeIn 0.2s ease;
+}
+
+.modal {
+  background: var(--surface);
+  border-radius: var(--radius);
+  width: 100%;
+  max-width: 520px;
+  max-height: 90vh;
+  overflow-y: auto;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+  animation: fadeIn 0.25s ease;
+}
+
+.header {
+  padding: 24px 20px 20px;
+  text-align: center;
+  position: relative;
+  border-radius: var(--radius) var(--radius) 0 0;
+}
+
+.headerActions {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  display: flex;
+  gap: 8px;
+}
+
+.closeBtn, .favoriteBtn {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--surface);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-muted);
+  box-shadow: var(--shadow);
+  transition: transform var(--transition), color var(--transition);
+}
+
+.closeBtn:hover, .favoriteBtn:hover {
+  transform: scale(1.1);
+  color: var(--text);
+}
+
+.favoriteBtn.favoriteActive {
+  color: #e53935;
+}
+
+.id {
+  font-size: 13px;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.image {
+  width: 160px;
+  height: 160px;
+  object-fit: contain;
+  margin: 8px auto;
+}
+
+.name {
+  font-size: 26px;
+  font-weight: 800;
+  text-transform: capitalize;
+  color: var(--text);
+  margin-bottom: 10px;
+}
+
+.types {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+}
+
+.typeBadge {
+  font-size: 12px;
+  font-weight: 700;
+  color: #fff;
+  padding: 4px 14px;
+  border-radius: 20px;
+  text-transform: capitalize;
+}
+
+.body {
+  padding: 0 20px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.basicInfo {
+  display: flex;
+  gap: 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+}
+
+.infoItem {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 12px 8px;
+  gap: 4px;
+  border-right: 1px solid var(--border);
+}
+
+.infoItem:last-child {
+  border-right: none;
+}
+
+.infoLabel {
+  font-size: 11px;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.infoValue {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.section {}
+
+.sectionTitle {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.movesNote {
+  font-size: 11px;
+  color: var(--text-muted);
+  font-weight: 400;
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+.abilities {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.abilityBadge {
+  padding: 5px 12px;
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+  font-size: 13px;
+  text-transform: capitalize;
+  color: var(--text);
+}
+
+.abilityBadge.hidden {
+  border: 1px dashed var(--border);
+  color: var(--text-muted);
+}
+
+.stats {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.statRow {
+  display: grid;
+  grid-template-columns: 70px 36px 1fr;
+  align-items: center;
+  gap: 8px;
+}
+
+.statName {
+  font-size: 12px;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.statValue {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text);
+  text-align: right;
+}
+
+.statBarBg {
+  height: 8px;
+  background: var(--surface-2);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.statBar {
+  height: 100%;
+  border-radius: 4px;
+  transition: width 0.6s ease;
+}
+
+.moves {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.moveBadge {
+  padding: 4px 10px;
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+  font-size: 12px;
+  text-transform: capitalize;
+  color: var(--text);
+  border: 1px solid var(--border);
+}
+
+@media (max-width: 600px) {
+  .image {
+    width: 120px;
+    height: 120px;
+  }
+
+  .name {
+    font-size: 22px;
+  }
+}
